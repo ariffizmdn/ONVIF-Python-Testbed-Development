@@ -4,7 +4,7 @@ Development workspace for a bachelor project on modular audio/video acquisition,
 
 ## Project status
 
-The Python package and test environment are in place. The first test checks that the installed package version matches the project metadata. Session logging, device integration and evaluation are planned work. No experimental results have been collected here yet.
+The Python package includes validated session and event records, SQLite persistence and a simulated audio/video session runner. Device integration and evaluation are planned work. No real experimental results have been collected here yet.
 
 Read [the implementation plan](tasks/plan.md), [the task checklist](tasks/todo.md) and [the evaluation protocol](tasks/evaluation-protocol.md).
 
@@ -29,6 +29,23 @@ In VS Code, use **Python: Select Interpreter** and select `.venv\Scripts\python.
 | `tasks/` | Plan, checklist and evaluation protocol |
 | `pyproject.toml` | Package metadata and development dependencies |
 | `.vscode/` | Workspace settings and extension recommendation |
+
+## Run an offline session
+
+From the project root in PowerShell
+
+```powershell
+.\.venv\Scripts\python.exe -m testbed --scenario 'Synthetic pilot'
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+The runner creates a unique session ID and saves six events to `data/sessions/synthetic.sqlite3`. Use `--db` to choose another database path and `--session-id` to supply a unique ID. Reusing an ID in the same database is rejected.
+
+Each session records its ID, UTC start and end, input mode, scenario and status. Each event records its ID, session ID, source ID, type, UTC timestamp, JSON payload and optional media reference. UTC times are stored as ISO 8601 strings with microsecond precision. The simulated timestamps follow a fixed 10 ms audio interval with video events 5 ms later. They do not measure real device timing.
+
+The generator creates stereo samples and grayscale frames in memory. The database stores their summaries. Missing or invalid synthetic input is recorded as `input_failed` and the session is marked `failed`. Raw samples and frames are not saved.
+
+The default database is excluded from Git. Keep real recordings and personal data outside the repository.
 
 ## Git
 

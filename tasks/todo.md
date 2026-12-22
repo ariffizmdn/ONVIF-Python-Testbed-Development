@@ -6,10 +6,10 @@
   - [x] Check Python and Git versions and verify the project virtual environment.
   - [ ] Open the folder in VS Code and confirm the selected interpreter.
 - [x] 2. Add the Python package and test directory. Add project metadata and pytest as a development dependency. Verify a first small test passes.
-- [ ] 3. Complete Git setup and publish the initial commit.
+- [x] 3. Complete Git setup and publish the initial commit.
   - [x] Initialise the local repository on `main`.
-  - [ ] Configure the commit author, inspect project files and make the first commit.
-  - [ ] Connect the empty GitHub repository chosen by the owner and push. Verify the branch appears on GitHub.
+  - [x] Configure the commit author, inspect project files and make the first commit.
+  - [x] Connect the GitHub repository chosen by the owner and push `main`.
 
 ## Checkpoint A
 
@@ -18,14 +18,14 @@
 
 ## Offline session
 
-- [ ] 4. Define the event and session record fields. Test required fields and timestamp units. Depends on 2.
-- [ ] 5. Generate deterministic synthetic events and save them to SQLite. Read them back and compare counts. Depends on 4.
-- [ ] 6. Add session start and stop plus a synthetic audio/video input. Record input mode and failures. Depends on 5.
+- [x] 4. Define the event and session record fields. Test required fields and UTC timestamps. Depends on 2.
+- [x] 5. Generate deterministic synthetic events and save them to SQLite. Read them back and compare counts. Depends on 4.
+- [x] 6. Add session start and stop plus a synthetic audio/video input. Record input mode and failures. Depends on 5.
 
 ## Checkpoint B
 
-- [ ] Run an offline session twice and inspect the resulting records.
-- [ ] Verify missing events and invalid inputs are reported.
+- [x] Run an offline session twice and inspect the resulting records.
+- [x] Verify missing events and invalid inputs are reported.
 
 ## Integration and evaluation
 
