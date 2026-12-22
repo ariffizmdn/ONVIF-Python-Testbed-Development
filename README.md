@@ -1,4 +1,4 @@
-# Modular Python Testbed
+# Modular Python Testbed for ONVIF PTZ Camera
 
 Development workspace for a bachelor project on modular audio/video acquisition, timestamped logging and evaluation. The planned scope includes a CV prototype, audio-angle estimation and sound-to-PTZ integration. Real measurements and documented limitations are central to the evaluation.
 
